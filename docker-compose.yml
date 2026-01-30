@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: one_in_100_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: onein100
+      POSTGRES_PASSWORD: onein100
+      POSTGRES_DB: onein100
+    ports:
+      - "5433:5432"
+    volumes:
+      - one_in_100_pg:/var/lib/postgresql/data
+
+volumes:
+  one_in_100_pg:
